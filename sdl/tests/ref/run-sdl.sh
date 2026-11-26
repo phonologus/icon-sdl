@@ -15,6 +15,9 @@ out=${2:-$(mktemp -d)}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 [ -x "$icont" ] || { echo "run-sdl.sh: no $icont" >&2; exit 2; }
+bin=$(mktemp -d)
+trap 'rm -rf "$bin"' EXIT
+${CC:-cc} -std=c11 -O1 -o "$bin/compare" "$here/compare.c"
 
 # tolerance NAME FIELD: the accepted difference from the tolerance file
 tolerance() {
@@ -34,7 +37,7 @@ for f in "$here"/*.icn; do
    elif [ "$outrule" = differs ]; then o="out differs (ok)"
    else o="out DIFFERS"; bad=1; fi
    if [ -f "$n.gif" ]; then
-      g=$(python3 "$here/compare.py" "$here/expected/$n.gif" "$n.gif" "$n.diff.png") || true
+      g=$("$bin/compare" "$here/expected/$n.gif" "$n.gif" "$n.diff.png") || true
       npix=${g%% *}
       case "$npix" in *[!0-9]*|"") verdict="ERROR"; bad=1 ;;
       *) if [ "$maxpix" -lt 0 ] || [ "$npix" -le "$maxpix" ]; then verdict="ok"

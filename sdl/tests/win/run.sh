@@ -15,6 +15,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 icont=$(cd "$1" && pwd)/bin/icont
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+${CC:-cc} -std=c11 -O1 -o "$tmp/timeout" "$here/timeout.c"
 bad=0
 cd "$tmp"
 for f in "$here"/*.icn; do
@@ -25,7 +26,7 @@ for f in "$here"/*.icn; do
    [ -f "$here/$n.script" ] && script=$(cat "$here/$n.script")
    envs=""
    [ -f "$here/$n.env" ] && envs=$(cat "$here/$n.env")
-   env $envs ICONSDL_TEST_EVENTS="$script" perl -e 'alarm 30; exec @ARGV' ./"$n" \
+   env $envs ICONSDL_TEST_EVENTS="$script" "$tmp/timeout" 30 ./"$n" \
       >"$n.out" 2>&1 || echo "exit status $?" >>"$n.out"
    if [ -n "${ICONSDL_TEST_IGNORE:-}" ]; then
       grep -v -E "$ICONSDL_TEST_IGNORE" "$n.out" >"$n.kept" || true

@@ -12,7 +12,7 @@
 #
 # The packages are those a user installs (sdl/linux-packages.txt) plus
 # the test VM's own tools (TESTPKGS: Xvfb, X fonts and headers for the
-# X11 reference build, Python for the test scripts). With
+# X11 reference build). With
 # ICONSDL_VM_MINIMAL=1, none: only the pinned package sources, for
 # following the README's Linux instructions from nothing. Use
 # ICONSDL_VM_STATE and ICONSDL_VM_PORT to keep such a VM apart.
@@ -34,7 +34,7 @@ IMG_URL=https://cloud.debian.org/images/cloud/trixie/$IMG_BUILD/$IMG
 IMG_SHA512=ecbb14df864d2f8842539733c10d7251c58294f86b85a487b23b2c959a9b75f003df6b289deb20e1aee03ef65de2b1429818689e1fbc4b727d579c61b247fee9
 SNAPSHOT=20261116T000000Z
 
-TESTPKGS="git rsync ca-certificates pkg-config python3 xvfb xauth x11-utils
+TESTPKGS="git rsync ca-certificates pkg-config xvfb xauth x11-utils
    x11-apps xfonts-base xfonts-75dpi xfonts-100dpi xfonts-scalable
    libxpm-dev libxt-dev fonts-dejavu-core weston libdecor-0-plugin-1-cairo"
 
