@@ -1,5 +1,12 @@
 # icon-sdl
 
+> **Retired (2026-11-30).** icon-sdl is superseded by
+> [Gcon](https://github.com/phonologus/gcon), an implementation of Icon
+> 9.5 with its own display servers: native ones (Cocoa on macOS,
+> Wayland and X11 elsewhere), a portable SDL3 one that grew from this
+> backend, and a headless one. This repository is archived and kept for
+> reference.
+
 An **unofficial** fork of the [Icon programming language](https://github.com/gtownsend/icon)
 (Arizona Icon 9.5). The only change is a new graphics backend: SDL3 for
 windows and events, Blend2D for drawing. It targets macOS first, then
